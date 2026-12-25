@@ -2,23 +2,27 @@
   "_comment": "Single source of truth for every price on rootsystems.app. Read by src/data/products.js and by marketing-cli (claim check). test/priceList.test.js fails if pricing.js, standards.js, toolkits.js or a product card disagree. \"features\" lists what each plan adds (each plan includes the ones before it); the product apps gate on the same lists (src/lib/planFeatures.js, PLAN_GATING=1), and proof (verify, tamper test, signed reports) is never gated. Change a price or feature here and in the source data together.",
   "products": {
     "Offboarding Proof": {
-      "card": "From $79/mo",
+      "card": "From $99/mo",
       "plans": [
         {
-          "name": "Free",
+          "name": "Free trial",
           "price": "$0/mo"
         },
         {
-          "name": "Team",
-          "price": "$79/mo"
+          "name": "Basic",
+          "price": "$99/mo"
         },
         {
           "name": "Business",
           "price": "$249/mo"
+        },
+        {
+          "name": "MSP",
+          "price": "$49/client/mo"
         }
       ],
       "features": {
-        "Free": [
+        "Free trial": [
           "Industry checklists",
           "Signed offboarding records",
           "Verify and tamper test",
@@ -26,7 +30,7 @@
           "Attestation",
           "Universal Connector: any system (export upload, REST API or SCIM)"
         ],
-        "Team": [
+        "Basic": [
           "Direct connector add-ons (Slack, GitHub, Microsoft 365, Okta), once live-tested",
           "Webhook alerts",
           "HR triggers",
@@ -40,6 +44,10 @@
           "Close access",
           "Slack, Teams, ticket and monthly alerts",
           "Report retention past 90 days"
+        ],
+        "MSP": [
+          "Multi-client workspace ($49/mo per client)",
+          "All clients overview and per-client summaries"
         ]
       }
     },

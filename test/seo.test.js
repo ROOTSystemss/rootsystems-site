@@ -58,7 +58,7 @@ const server = app.listen(0, async () => {
     check("/pricing has one SoftwareApplication per product in price-list.json", apps.length === Object.keys(priceList.products).length && Object.keys(priceList.products).every((n) => apps.some((a) => a.name === n)), apps.map((a) => a.name).join(", "));
     const offersMatch = Object.entries(priceList.products).every(([name, entry]) => {
       const a = apps.find((x) => x.name === name);
-      return a && a.offers.length === entry.plans.length && entry.plans.every((plan, i) => a.offers[i].name === plan.name && "$" + Number(a.offers[i].price).toLocaleString("en-US") + (/\/mo$/.test(plan.price) ? "/mo" : / once$/.test(plan.price) ? " once" : "") === plan.price && a.offers[i].priceCurrency === "USD");
+      return a && a.offers.length === entry.plans.length && entry.plans.every((plan, i) => a.offers[i].name === plan.name && "$" + Number(a.offers[i].price).toLocaleString("en-US") + (/\/client\/mo$/.test(plan.price) ? "/client/mo" : /\/mo$/.test(plan.price) ? "/mo" : / once$/.test(plan.price) ? " once" : "") === plan.price && a.offers[i].priceCurrency === "USD");
     });
     check("every offer's name and price equal price-list.json exactly (monthly plans carry a per-month unit)", offersMatch);
     check("other pages have no SoftwareApplication", PAGES.filter((p) => p !== "/pricing").every((p) => !ld(pages[p].text).some((o) => o["@type"] === "SoftwareApplication")));

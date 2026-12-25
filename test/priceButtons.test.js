@@ -21,10 +21,11 @@ const server = app.listen(0, async () => {
       }
     }
     const { standards } = require("../src/data/standards");
-    check("every paid tier of every product opens checkout", tools.filter((t) => t.tiers).every((t) => t.tiers.filter((x) => x.price !== "0" && x.name !== "Per standard").every((x) => x.buy)));
+    check("every paid tier of every product opens checkout or contact", tools.filter((t) => t.tiers).every((t) => t.tiers.filter((x) => x.price !== "0" && x.name !== "Per standard").every((x) => x.buy || x.contact)));
     check("each standard's price opens its own checkout", standards.every((s) => html.includes('href="https://ai-compliance-readiness.onrender.com/buy/' + s.id + '" data-checkout="compliance-readiness"')));
-    check("Offboarding Proof Team and Business go to checkout", html.includes("https://offboarding-proof.onrender.com/buy/starter") && html.includes("https://offboarding-proof.onrender.com/buy/pro"));
-    check("the Offboarding prices are still $79 and $249", /\$<\/span>79<span/.test(html) && /\$<\/span>249<span/.test(html));
+    check("Offboarding Proof Basic and Business go to checkout", html.includes("https://offboarding-proof.onrender.com/buy/starter") && html.includes("https://offboarding-proof.onrender.com/buy/pro"));
+    check("Offboarding Proof MSP links to /contact with Request MSP access", html.includes('href="/contact?topic=MSP"') && html.includes("Request MSP access"));
+    check("the Offboarding prices are $99, $249 and $49", /\$<\/span>99<span/.test(html) && /\$<\/span>249<span/.test(html) && /\$<\/span>49<span/.test(html));
   } catch (err) {
     check("test run", false, err.stack || err.message);
   } finally {

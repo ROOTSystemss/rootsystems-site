@@ -13,36 +13,37 @@
   const branches = [
     {
       id: "compliance", tone: "saffron", num: "Branch 1", title: "Compliance Proof",
-      lead: "Evidence an auditor can check, for the questions you get every quarter.",
+      lead: "Signed reports for the questions auditors ask every quarter.",
       tools: "/pricing#offboarding-proof",
       rows: [
-        { name: "Offboarding Proof", q: "Did every leaver really lose access?", href: href("Offboarding Proof") },
-        { name: "Vendor Risk", q: "Is this vendor safe to trust with our data?", href: href("Vendor Risk") },
-        { name: "HIPAA", q: "Could we pass a HIPAA audit this month?", href: href("HIPAA") },
-        { name: "Standards Readiness", q: "How close are we to SOC 2, ISO 27001 and 10 more?", href: href("Standards Readiness") }
+        { name: "Offboarding Proof", q: "Prove every leaver lost access.", href: href("Offboarding Proof") },
+        { name: "Vendor Risk", q: "Track who approved each vendor and why.", href: href("Vendor Risk") },
+        { name: "HIPAA", q: "Signed Security Rule readiness report.", href: href("HIPAA") },
+        { name: "Standards Readiness", q: "Check readiness across 12 standards.", href: href("Standards Readiness") }
       ]
     },
     {
       id: "pqc", tone: "green", num: "Branch 2", title: "Post-Quantum Signed",
-      lead: "Find the cryptography a large enough quantum computer could break, and the patch that fixes it.",
+      lead: "Find weak cryptography early and sign every report to last.",
       tools: "/pricing#by-invoice",
       rows: [
-        { name: "PQC Forge readiness report", q: "What will a quantum computer break first?", href: "/pricing#by-invoice" },
-        { name: "Built into every report", q: "Every RootSystems report uses post-quantum signatures, made to stay verifiable after quantum computers arrive." }
+        { name: "PQC Forge readiness report", q: "Find legacy crypto and get a migration plan.", href: "/pricing#by-invoice" },
+        { name: "Built into every report", q: "Every report uses modern post-quantum signatures." }
       ]
     },
     {
       id: "agents", tone: "violet", num: "Branch 3", title: "AI Agent Trust",
-      lead: "Signed agent authority, a ledger of every action, and a check against your contracts and insurance.",
+      lead: "Signed limits, action logs and coverage checks for AI agents.",
       tools: "/pricing#agent-governance",
       rows: [
-        { name: "Agent certificates", q: "What is this AI agent allowed to do?", href: href("Agent Certificates") },
-        { name: "Action ledger", q: "Who allowed the agent to do that?", href: href("Action Ledger") },
-        { name: "Contract & insurance gap", q: "Are our AI agents covered if something goes wrong?", href: href("Contract & Insurance Gap") }
+        { name: "Agent certificates", q: "Define what each AI agent may do.", href: href("Agent Certificates") },
+        { name: "Action ledger", q: "Keep a tamper-evident log of every action.", href: href("Action Ledger") },
+        { name: "Contract & insurance gap", q: "Check if AI agents match your coverage.", href: href("Contract & Insurance Gap") }
       ]
     }
   ];
-  const START_FREE = "/pricing"; // every tool's free plan and its sign-up button
+  const OFFBOARDING_SIGNUP = href("Offboarding Proof");
+  const OFFBOARDING_VERIFY = "https://offboarding-proof.onrender.com/verify";
 %>
 <body class="page-home">
   <a class="hp-skip" href="#main">Skip to content</a>
@@ -59,7 +60,7 @@
         <a href="/learn/verify-a-report">Verify a report</a>
         <a href="/security">Security</a>
       </nav>
-      <a class="hp-btn hp-btn--solid hp-btn--sm hp-nav__cta" href="<%= START_FREE %>">Start free</a>
+      <a class="hp-btn hp-btn--solid hp-btn--sm hp-nav__cta" href="<%= OFFBOARDING_SIGNUP %>">Start free trial</a>
     </div>
   </header>
 
@@ -67,14 +68,14 @@
 
     <section class="hp-wrap hp-hero">
       <div class="hp-hero__copy">
-        <p class="hp-pill"><span class="hp-dot hp-dot--green"></span>COMPLIANCE SOFTWARE THAT PRODUCES EVIDENCE</p>
-        <h1 class="hp-h1">Don’t <em>say</em> you’re compliant.<br><span class="hp-saffron">Prove it.</span></h1>
-        <p class="hp-lead">Every tool ends in a signed report your auditor, client or insurer can check for themselves, even offline. No screenshots, no “trust us”.</p>
+        <p class="hp-pill"><span class="hp-dot hp-dot--green"></span>OFFBOARDING PROOF · TAMPER-EVIDENT ACCESS EVIDENCE</p>
+        <h1 class="hp-h1">Someone left.<br><span class="hp-saffron">Prove their access is gone.</span></h1>
+        <p class="hp-lead">Run a fast check when an employee leaves and hand your auditor, client or insurer a signed PDF/CSV they can verify themselves. No screenshots, no “trust us”.</p>
         <div class="hp-actions">
-          <a class="hp-btn hp-btn--solid" href="<%= START_FREE %>">Start free</a>
-          <a class="hp-btn hp-btn--line" href="/security#sample-reports">See a sample report</a>
+          <a class="hp-btn hp-btn--solid" href="<%= OFFBOARDING_SIGNUP %>">Start free trial</a>
+          <a class="hp-btn hp-btn--line" href="<%= OFFBOARDING_VERIFY %>">Verify a report</a>
         </div>
-        <p class="hp-fine">Every tool starts free · Paid plans from $79/month</p>
+        <p class="hp-fine">Free trial (up to 5 employees) · Basic $99/mo · Business $249/mo · MSP $49/client</p>
         <div class="hp-explore">
           <span class="hp-label">EXPLORE THE THREE BRANCHES</span>
           <div class="hp-chips">
@@ -100,15 +101,25 @@
             <span class="hp-stamp">VERIFIED</span>
           </div>
         </figure>
+        <div class="hp-hero__cue" aria-label="Example: an unchanged report passes, an edited one fails">
+          <div class="hp-compare__row hp-compare__row--ok">
+            <span>Access removed: <b>12 / 12</b></span>
+            <strong>✓ Signature valid</strong>
+          </div>
+          <div class="hp-compare__row hp-compare__row--bad">
+            <span>Access removed: <b>12 / 1<mark>3</mark></b></span>
+            <strong>✕ Signature fails</strong>
+          </div>
+        </div>
       </div>
     </section>
 
     <div class="hp-strip">
       <ul class="hp-wrap hp-strip__inner" aria-label="How every report is protected">
-        <li><svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 14,4.5 14,11.5 8,15 2,11.5 2,4.5" class="hp-hex hp-hex--saffron"/></svg>ML-DSA-65 signatures (NIST FIPS 204)</li>
-        <li><svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 14,4.5 14,11.5 8,15 2,11.5 2,4.5" class="hp-hex hp-hex--green"/></svg>SHA-256 hash chains</li>
-        <li><svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 14,4.5 14,11.5 8,15 2,11.5 2,4.5" class="hp-hex hp-hex--violet"/></svg>Bitcoin + RFC 3161 timestamps</li>
-        <li><svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 14,4.5 14,11.5 8,15 2,11.5 2,4.5" class="hp-hex"/></svg>AES-256 encryption at rest</li>
+        <li><svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 14,4.5 14,11.5 8,15 2,11.5 2,4.5" class="hp-hex hp-hex--saffron"/></svg>Signed on every run</li>
+        <li><svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 14,4.5 14,11.5 8,15 2,11.5 2,4.5" class="hp-hex hp-hex--green"/></svg>Linked report history</li>
+        <li><svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 14,4.5 14,11.5 8,15 2,11.5 2,4.5" class="hp-hex hp-hex--violet"/></svg>Independent timestamps</li>
+        <li><svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 14,4.5 14,11.5 8,15 2,11.5 2,4.5" class="hp-hex"/></svg>Encrypted at rest · <a href="/security#signing-key">Technical details</a></li>
       </ul>
     </div>
 
@@ -154,8 +165,8 @@
           <h2 class="hp-h2">Don’t take our word for it. Check the signature.</h2>
         </header>
         <ol class="hp-steps">
-          <li><span class="hp-step__n hp-saffron">1</span><h3>Every report is signed.</h3><p>Signed with ML-DSA-65, the post-quantum standard NIST published in 2024, and fingerprinted with SHA-256.</p></li>
-          <li><span class="hp-step__n hp-green">2</span><h3>The key is public.</h3><p>Every compliance product publishes its signing key at a fixed address, so anyone can check a report without trusting us.</p></li>
+          <li><span class="hp-step__n hp-saffron">1</span><h3>Every report is signed.</h3><p>Each report is sealed with a digital signature and linked to the one before it when you run a check.</p></li>
+          <li><span class="hp-step__n hp-green">2</span><h3>Anyone can verify it.</h3><p>Every product publishes its public verification key, so auditors and clients can check reports without trusting us.</p></li>
           <li><span class="hp-step__n hp-violet">3</span><h3>Change one character, it fails.</h3><p>An edited report no longer matches its signature. It proves the report came from us and is unchanged.</p></li>
         </ol>
 
@@ -171,22 +182,14 @@
             </div>
           </div>
 
-          <figure class="hp-key" aria-label="The live Offboarding Proof signing key">
-            <figcaption class="hp-label">LIVE NOW: OFFBOARDING PROOF’S PUBLISHED KEY</figcaption>
-<pre class="hp-code"><code><span class="c-mute">GET offboarding-proof.onrender.com</span>
-<span class="c-mute">  /.well-known/rootsystems-signing-key.json</span>
-
-{
-  "algorithm": <span class="c-green">"ML-DSA-65"</span>,
-  "standard": <span class="c-green">"NIST FIPS 204"</span>,
-  "keyId": <span class="c-saffron">"a46b6270385f02a6aa7ee057c8614e2d"</span>,
-  "publicKey": <span class="c-violet">"… 1,952 bytes …"</span>
-}</code></pre>
+          <div class="hp-key">
+            <p class="hp-label">FOR AUDITORS &amp; SECURITY TEAMS</p>
+            <p class="hp-sub">Check any report in seconds without creating an account, or inspect our full cryptographic specs and published signing key.</p>
             <div class="hp-actions">
-              <a class="hp-btn hp-btn--saffron-line" href="https://offboarding-proof.onrender.com/verify">Verify a report yourself</a>
-              <a class="hp-btn hp-btn--line" href="https://offboarding-proof.onrender.com/.well-known/rootsystems-signing-key.json" rel="noopener">Open the real key</a>
+              <a class="hp-btn hp-btn--saffron-line" href="https://offboarding-proof.onrender.com/verify">Try the tamper check</a>
+              <a class="hp-btn hp-btn--line" href="/security#signing-key">Technical details &amp; public key</a>
             </div>
-          </figure>
+          </div>
         </div>
       </div>
     </section>
@@ -197,7 +200,7 @@
         <h2 class="hp-h2 hp-h2--big">Proof, <em class="hp-saffron">not paperwork.</em></h2>
         <p class="hp-sub">Built by one independent studio, to be verified rather than believed.</p>
         <div class="hp-actions hp-actions--center">
-          <a class="hp-btn hp-btn--solid" href="<%= START_FREE %>">Start free</a>
+          <a class="hp-btn hp-btn--solid" href="<%= OFFBOARDING_SIGNUP %>">Start free trial</a>
           <a class="hp-btn hp-btn--line" href="/pricing">See plans and pricing</a>
           <a class="hp-btn hp-btn--line" href="/contact">Talk to us</a>
         </div>

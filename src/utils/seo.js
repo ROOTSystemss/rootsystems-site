@@ -62,9 +62,9 @@ function organization() {
 
 // "$79/mo" -> { price: "79", unit: "MONTH" }; "$2,500 once" -> { price: "2500", unit: null }.
 function parsePrice(text) {
-  const m = /^\$([\d,]+(?:\.\d+)?)\s*(\/mo|once)?$/.exec(String(text).trim());
+  const m = /^\$([\d,]+(?:\.\d+)?)\s*(\/client\/mo|\/mo|once)?$/.exec(String(text).trim());
   if (!m) throw new Error("price-list.json: cannot read the price \"" + text + "\"");
-  return { price: m[1].replace(/,/g, ""), unit: m[2] === "/mo" ? "MONTH" : null };
+  return { price: m[1].replace(/,/g, ""), unit: (m[2] === "/mo" || m[2] === "/client/mo") ? "MONTH" : null };
 }
 
 function offer(plan) {

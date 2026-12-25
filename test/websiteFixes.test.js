@@ -43,7 +43,7 @@ const server = app.listen(0, async () => {
     const missing = [...onPage].filter((price) => !listed.has(price));
     check("products.js lists every price shown on /pricing", missing.length === 0, "missing: " + missing.join(", "));
     for (const price of ["$199", "$299", "$599", "$999", "$1,199"]) check(price + " is in products.js", listed.has(price));
-    check("each card's own price line is unchanged", products.map((p) => p.price).join(" | ") === "From $79/mo | From $99/mo | From $99/mo | From $129/mo per standard | From $249/mo | Included in the console | Included in the console | $2,500 readiness report");
+    check("each card's own price line is unchanged", products.map((p) => p.price).join(" | ") === "From $99/mo | From $99/mo | From $99/mo | From $129/mo per standard | From $249/mo | Included in the console | Included in the console | $2,500 readiness report");
     check("the toolkit prices are listed apart from the product cards (no new card on the home page)", products.length === 8 && otherPrices[0].name === "Toolkits");
 
     // 3) sitemap.xml and robots.txt.

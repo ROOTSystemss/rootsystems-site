@@ -274,6 +274,7 @@
 .rs-plan__name { margin: 0 0 12px; color: var(--rs-cream); font: 500 clamp(1.7rem, 2.6vw, 2.2rem)/1.1 var(--rs-serif); letter-spacing: -0.01em; }
 .rs-plan__blurb { margin: 0; color: var(--rs-cream-mute); font-size: 0.95rem; line-height: 1.65; }
 .rs-plan__tiers { grid-area: tiers; position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-self: start; }
+.rs-plan__tiers--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .rs-plan__tiers--one { grid-template-columns: minmax(0, 1fr); max-width: 360px; }
 .rs-tier { padding: 22px 20px 20px; border: 1px solid var(--rs-ink-line); border-radius: 16px; background: rgba(255, 255, 255, 0.025); }
 .rs-tier--lit { border-color: var(--accent-line); background: linear-gradient(170deg, var(--accent-soft), rgba(255, 255, 255, 0.02) 70%); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3); }

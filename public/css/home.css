@@ -95,7 +95,8 @@ html:has(body.page-home) { background: #0a1120; }
 .hp-chip--violet .hp-dot { color: var(--hp-violet); }
 
 /* SAMPLE report card */
-.hp-hero__card { display: flex; justify-content: center; padding: 24px; min-width: 0; }
+.hp-hero__card { display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 24px; min-width: 0; }
+.hp-hero__cue { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 10px; font-family: var(--hp-mono); font-size: 13px; }
 .hp-sample { width: 100%; max-width: 440px; margin: 0; background: #f2f5fa; color: #16181c; border-radius: 6px; padding: 30px 32px; transform: rotate(-2deg); box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5); display: flex; flex-direction: column; gap: 14px; }
 .hp-sample__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
 .hp-sample__title { font-family: var(--hp-serif); font-weight: 600; font-size: 22px; }

@@ -72,6 +72,27 @@
           </div>
         </div>
 
+        <div class="rs-sec__samples reveal" id="signing-key">
+          <h2 class="rs-sec__title">Cryptographic details &amp; public signing key</h2>
+          <p>For auditors, developers and security reviews, here is how every report is protected:</p>
+          <ul>
+            <li><strong>Signatures:</strong> ML-DSA-65 (NIST FIPS 204)</li>
+            <li><strong>Hash chains:</strong> SHA-256 linked report history</li>
+            <li><strong>Timestamps:</strong> Bitcoin (OpenTimestamps) + RFC 3161 (freetsa.org)</li>
+            <li><strong>Encryption at rest:</strong> AES-256-GCM</li>
+          </ul>
+          <p>Live Offboarding Proof signing key:</p>
+          <pre style="background:#060d1c; color:#f2f5fa; padding:18px 20px; border-radius:12px; overflow-x:auto; font-size:13px; line-height:1.7;"><code>GET offboarding-proof.onrender.com/.well-known/rootsystems-signing-key.json
+
+{
+  "algorithm": "ML-DSA-65",
+  "standard": "NIST FIPS 204",
+  "keyId": "a46b6270385f02a6aa7ee057c8614e2d",
+  "publicKey": "… 1,952 bytes …"
+}</code></pre>
+          <p><a href="https://offboarding-proof.onrender.com/.well-known/rootsystems-signing-key.json" rel="noopener">Open the real public key →</a> · <a href="https://offboarding-proof.onrender.com/verify">Verify a report yourself →</a></p>
+        </div>
+
         <div class="rs-sec__samples reveal" id="sample-reports">
           <h2 class="rs-sec__title">See a signed report before you sign up</h2>
           <p>Download a <strong>SAMPLE</strong> report with made-up data and check it yourself on the public verify page: unchanged, it passes; change one character and it fails.</p>
