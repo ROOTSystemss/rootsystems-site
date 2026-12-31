@@ -1,35 +1,39 @@
 <footer class="site-footer">
-  <div class="wrap">
-    <div class="site-footer__top">
+  <div class="wrap site-footer__wrap">
+    <div class="site-footer__row">
       <div class="site-footer__brand">
-        <a href="/" class="brand brand--footer">
-          <img class="brand__mark" src="/images/rs-logo.svg" alt="" width="24" height="25" />
+        <a href="/" class="brand brand--footer" aria-label="RootSystems home">
+          <img class="brand__mark" src="/images/rs-logo.svg" alt="" width="24" height="26" />
           <span class="brand__word">RootSystems</span>
         </a>
+        <span class="site-footer__copy">© <%= new Date().getFullYear() %> RootSystems. Proof, not paperwork.</span>
       </div>
 
-        <div class="site-footer__nav">
-          <div class="site-footer__column">
-            <span class="site-footer__heading">Connect</span>
-            <a href="/pricing" class="site-footer__link">Pricing</a>
-            <a href="/toolkits" class="site-footer__link">Toolkits</a>
-            <a href="/contact" class="site-footer__link">Send a message</a>
-            <span class="site-footer__link"><%- socialLinksHtml %></span>
-            <a href="/verify-agent" class="site-footer__link">Verify an agent certificate</a>
-            <a href="/status" class="site-footer__link">Status</a>
-            <a href="mailto:hello@rootsystems.app" class="site-footer__link">hello@rootsystems.app</a>
-            <span class="site-footer__availability"><span></span>Independent product studio</span>
-          </div>
-        </div>
+      <div class="site-footer__primary">
+        <a href="/security" class="site-footer__link">Security</a>
+        <a href="/privacy" class="site-footer__link">Privacy</a>
+        <a href="/terms" class="site-footer__link">Terms</a>
+        <a href="/learn/verify-a-report" class="site-footer__link">Verify</a>
+        <a href="/dpa" class="site-footer__link">DPA</a>
+        <a href="/refund" class="site-footer__link">Refunds</a>
+        <a href="/status" class="site-footer__link">Status</a>
+      </div>
     </div>
 
     <div class="site-footer__bottom">
-      <span class="site-footer__line">© <%= new Date().getFullYear() %> RootSystems. Built to be verified, not taken on faith.</span>
-      <div class="site-footer__legal">
-        <a href="/terms" class="site-footer__legal-link">Terms</a>
-        <a href="/privacy" class="site-footer__legal-link">Privacy</a>
-        <a href="/refund" class="site-footer__legal-link">Refunds</a>
-        <a href="/dpa" class="site-footer__legal-link">DPA</a>
+      <nav class="site-footer__more" aria-label="More pages">
+        <a href="/#branches" class="site-footer__sublink">Products</a>
+        <a href="/pricing" class="site-footer__sublink">Pricing</a>
+        <a href="/standards" class="site-footer__sublink">Standards</a>
+        <a href="/toolkits" class="site-footer__sublink">Toolkits</a>
+        <a href="/learn" class="site-footer__sublink">Learn</a>
+        <a href="/verify-agent" class="site-footer__sublink">Verify Agent</a>
+        <a href="/contact" class="site-footer__sublink">Contact</a>
+      </nav>
+
+      <div class="site-footer__contact">
+        <a href="mailto:hello@rootsystems.app" class="site-footer__email">hello@rootsystems.app</a>
+        <span class="site-footer__social"><%- socialLinksHtml %></span>
       </div>
     </div>
   </div>

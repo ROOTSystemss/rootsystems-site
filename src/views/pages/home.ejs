@@ -2,38 +2,52 @@
 <html lang="en">
 <head>
   <%- include("../partials/head") %>
-  <link rel="stylesheet" href="/css/home.css?v=20261118" />
+  <link rel="stylesheet" href="/css/home.css?v=20261230" />
 </head>
 <%
-  // Homepage redesign 2026-11-18 (spec: 05-BUSINESS/2026-11-18__Design__Homepage__Redesign-Reference.html).
-  // Product links come from src/data/products.js (the real sign-up / console addresses), never hand-typed here.
   const byName = {};
   products.forEach(function (p) { byName[p.name] = p; });
   const href = function (name) { return (byName[name] && byName[name].href) || "/pricing"; };
+  const PROVER_URL = "https://prover.rootsystems.app";
+  const OFFBOARDING_URL = "https://offboarding-proof.onrender.com";
+  const HIPAA_URL = "https://hipaa-g37n.onrender.com";
+  const TPRA_URL = "https://tpra.onrender.com";
+
   const branches = [
     {
-      id: "compliance", tone: "saffron", num: "Branch 1", title: "Compliance Proof",
-      lead: "Signed reports for the questions auditors ask every quarter.",
+      id: "compliance",
+      tone: "saffron",
+      num: "Branch 1",
+      title: "Compliance Proof",
+      lead: "Signed reports for the questions auditors and clients ask every quarter.",
       tools: "/pricing#offboarding-proof",
       rows: [
-        { name: "Offboarding Proof", q: "Prove every leaver lost access.", href: href("Offboarding Proof") },
-        { name: "Vendor Risk", q: "Track who approved each vendor and why.", href: href("Vendor Risk") },
-        { name: "HIPAA", q: "Signed Security Rule readiness report.", href: href("HIPAA") },
-        { name: "Standards Readiness", q: "Check readiness across 12 standards.", href: href("Standards Readiness") }
-      ]
+        { name: "Offboarding Proof", badge: "READY", badgeTone: "ready", q: "Leaver checklists, CSV/XLSX/SCIM evidence ingestion, and ML-DSA-65 + RFC 3161 signed offboarding bundles.", href: OFFBOARDING_URL },
+        { name: "Vendor Risk (TPRA)", badge: "BETA PREVIEW", badgeTone: "muted", q: "Track vendor reviews and sign each assessment bundle.", href: TPRA_URL },
+        { name: "HIPAA", badge: "BETA PREVIEW", badgeTone: "muted", q: "Signed Security Rule readiness report.", href: HIPAA_URL },
+        { name: "Standards Readiness", badge: "BETA", badgeTone: "muted", q: "Check readiness across 12 standards.", href: href("Standards Readiness") }
+      ],
+      note: "Server sleeps when idle; first load may take ~30-60s."
     },
     {
-      id: "pqc", tone: "green", num: "Branch 2", title: "Post-Quantum Signed",
-      lead: "Find weak cryptography early and sign every report to last.",
-      tools: "/pricing#by-invoice",
+      id: "pqc",
+      tone: "forest",
+      num: "Branch 2",
+      title: "Post-Quantum Signed",
+      lead: "Tamper-evident proof receipts and cryptographic readiness built on ML-DSA-65.",
+      tools: PROVER_URL,
       rows: [
-        { name: "PQC Forge readiness report", q: "Find legacy crypto and get a migration plan.", href: "/pricing#by-invoice" },
-        { name: "Built into every report", q: "Every report uses modern post-quantum signatures." }
+        { name: "RootSystems Prover", badge: "READY", badgeTone: "ready", q: "Seal files, records, and AI agent actions via Web, REST API, and MCP.", href: PROVER_URL },
+        { name: "PQC Forge readiness report", badge: "INVOICED", badgeTone: "muted", q: "Find legacy RSA/ECC crypto and get a migration plan.", href: "/pricing#by-invoice" },
+        { name: "Built into every report", q: "Every report uses post-quantum signatures (ML-DSA-65, NIST FIPS 204)." }
       ]
     },
     {
-      id: "agents", tone: "violet", num: "Branch 3", title: "AI Agent Trust",
-      lead: "Signed limits, action logs and coverage checks for AI agents.",
+      id: "agents",
+      tone: "violet",
+      num: "Branch 3",
+      title: "AI Agent Trust",
+      lead: "Signed limits, action logs, and coverage checks for AI agents.",
       tools: "/pricing#agent-governance",
       rows: [
         { name: "Agent certificates", q: "Define what each AI agent may do.", href: href("Agent Certificates") },
@@ -42,132 +56,171 @@
       ]
     }
   ];
-  const OFFBOARDING_SIGNUP = href("Offboarding Proof");
-  const OFFBOARDING_VERIFY = "https://offboarding-proof.onrender.com/verify";
 %>
 <body class="page-home">
   <a class="hp-skip" href="#main">Skip to content</a>
 
-  <header class="hp-nav">
-    <div class="hp-wrap hp-nav__inner">
-      <a href="/" class="hp-brand" aria-label="RootSystems home">
-        <img class="brand__mark" src="/images/rs-logo.svg" alt="" width="36" height="40" />
-        <span class="brand__word">RootSystems</span>
-      </a>
-      <nav class="hp-nav__links" aria-label="Primary navigation">
-        <a href="#branches">Products</a>
-        <a href="/pricing">Pricing</a>
-        <a href="/learn/verify-a-report">Verify a report</a>
-        <a href="/security">Security</a>
-      </nav>
-      <a class="hp-btn hp-btn--solid hp-btn--sm hp-nav__cta" href="<%= OFFBOARDING_SIGNUP %>">Start free trial</a>
-    </div>
-  </header>
+  <%- include("../partials/header") %>
 
   <main id="main">
+    <!-- Hero: Two-column Swiss Monograph split (Prover-first) -->
+    <section class="hp-hero-band">
+      <div class="hp-wrap hp-hero">
+        <div class="hp-hero__copy">
+          <p class="hp-eyebrow"><span class="hp-eyebrow__dot" aria-hidden="true"></span>ROOTSYSTEMS · POST-QUANTUM SIGNED PROOF</p>
+          <h1 class="hp-h1">Proof, not paperwork.</h1>
+          <p class="hp-lead">Seal files, compliance records, and AI agent actions into tamper-evident receipts with post-quantum ML-DSA-65 signatures and independent timestamps—verifiable offline forever, with zero file upload.</p>
+          <div class="hp-actions">
+            <a class="hp-btn hp-btn--solid" href="<%= PROVER_URL %>">Launch Prover →</a>
+            <a class="hp-btn hp-btn--line" href="/learn/verify-a-report">Verify a report</a>
+          </div>
+          <p class="hp-fine">Prover starts free (25 live seals/mo) · Pro $79/mo · Business $249/mo · Offline verification</p>
+        </div>
 
-    <section class="hp-wrap hp-hero">
-      <div class="hp-hero__copy">
-        <p class="hp-pill"><span class="hp-dot hp-dot--green"></span>OFFBOARDING PROOF · TAMPER-EVIDENT ACCESS EVIDENCE</p>
-        <h1 class="hp-h1">Someone left.<br><span class="hp-saffron">Prove their access is gone.</span></h1>
-        <p class="hp-lead">Run a fast check when an employee leaves and hand your auditor, client or insurer a signed PDF/CSV they can verify themselves. No screenshots, no “trust us”.</p>
-        <div class="hp-actions">
-          <a class="hp-btn hp-btn--solid" href="<%= OFFBOARDING_SIGNUP %>">Start free trial</a>
-          <a class="hp-btn hp-btn--line" href="<%= OFFBOARDING_VERIFY %>">Verify a report</a>
-        </div>
-        <p class="hp-fine">Free trial (up to 5 employees) · Basic $99/mo · Business $249/mo · MSP $49/client</p>
-        <div class="hp-explore">
-          <span class="hp-label">EXPLORE THE THREE BRANCHES</span>
-          <div class="hp-chips">
-            <a class="hp-chip hp-chip--saffron" href="#compliance"><span class="hp-dot"></span>Compliance Proof</a>
-            <a class="hp-chip hp-chip--green" href="#pqc"><span class="hp-dot"></span>Post-Quantum Signed</a>
-            <a class="hp-chip hp-chip--violet" href="#agents"><span class="hp-dot"></span>AI Agent Trust</a>
+        <aside class="hp-launchpad" aria-label="Live RootSystems tools and availability">
+          <div class="hp-launchpad__head">
+            <span class="hp-mono-label">LIVE TOOLS &amp; AVAILABILITY</span>
+            <span class="hp-mono-sub">4 hosted services</span>
           </div>
-        </div>
-      </div>
 
-      <div class="hp-hero__card">
-        <figure class="hp-sample" aria-label="A SAMPLE Offboarding Report with made-up numbers">
-          <div class="hp-sample__head">
-            <span class="hp-sample__title">Offboarding Report</span>
-            <span class="hp-sample__tag">SAMPLE · #0142</span>
+          <!-- Primary READY card: Prover -->
+          <div class="hp-tool hp-tool--ready">
+            <div class="hp-tool__top">
+              <div class="hp-tool__title-wrap">
+                <h2 class="hp-tool__name">Prover</h2>
+                <span class="hp-badge hp-badge--ready">READY</span>
+              </div>
+              <span class="hp-tool__tag">Web · REST · MCP</span>
+            </div>
+            <p class="hp-tool__desc">Post-quantum signed (ML-DSA-65) proof receipts for files, records, and AI agents. Zero bytes uploaded when hashing locally.</p>
+            <a class="hp-tool__cta hp-tool__cta--primary" href="<%= PROVER_URL %>">Launch Prover →</a>
           </div>
-          <dl class="hp-sample__rows">
-            <div><dt>Leavers checked</dt><dd>12</dd></div>
-            <div><dt>Access removed</dt><dd class="hp-ok">12 / 12</dd></div>
-          </dl>
-          <div class="hp-sample__foot">
-            <span>Signed · Timestamped · Checkable offline</span>
-            <span class="hp-stamp">VERIFIED</span>
+
+          <!-- Secondary READY card: Offboarding Proof -->
+          <div class="hp-tool hp-tool--beta">
+            <div class="hp-tool__top">
+              <div class="hp-tool__title-wrap">
+                <h2 class="hp-tool__name">Offboarding Proof</h2>
+                <span class="hp-badge hp-badge--ready">READY</span>
+              </div>
+            </div>
+            <p class="hp-tool__desc">Leaver checklists, CSV/XLSX/SCIM evidence ingestion, and ML-DSA-65 + RFC 3161 signed offboarding bundles.</p>
+            <a class="hp-tool__cta" href="<%= OFFBOARDING_URL %>">Launch Offboarding Proof →</a>
           </div>
-        </figure>
-        <div class="hp-hero__cue" aria-label="Example: an unchanged report passes, an edited one fails">
-          <div class="hp-compare__row hp-compare__row--ok">
-            <span>Access removed: <b>12 / 12</b></span>
-            <strong>✓ Signature valid</strong>
+
+          <!-- BETA PREVIEW links: HIPAA & TPRA -->
+          <div class="hp-tool hp-tool--preview">
+            <div class="hp-tool__top">
+              <span class="hp-mono-label">BETA PREVIEW TOOLS</span>
+              <span class="hp-badge hp-badge--muted">BETA PREVIEW</span>
+            </div>
+            <div class="hp-preview-links">
+              <a class="hp-preview-link" href="<%= HIPAA_URL %>">
+                <span>HIPAA Security Rule</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a class="hp-preview-link" href="<%= TPRA_URL %>">
+                <span>Vendor Risk (TPRA)</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+            <p class="hp-micro-note">Server sleeps when idle; first load may take ~30-60s.</p>
           </div>
-          <div class="hp-compare__row hp-compare__row--bad">
-            <span>Access removed: <b>12 / 1<mark>3</mark></b></span>
-            <strong>✕ Signature fails</strong>
-          </div>
-        </div>
+        </aside>
       </div>
     </section>
 
+    <!-- Trust strip: 4 exact lines + clearer link -->
     <div class="hp-strip">
-      <ul class="hp-wrap hp-strip__inner" aria-label="How every report is protected">
-        <li><svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 14,4.5 14,11.5 8,15 2,11.5 2,4.5" class="hp-hex hp-hex--saffron"/></svg>Signed on every run</li>
-        <li><svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 14,4.5 14,11.5 8,15 2,11.5 2,4.5" class="hp-hex hp-hex--green"/></svg>Linked report history</li>
-        <li><svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 14,4.5 14,11.5 8,15 2,11.5 2,4.5" class="hp-hex hp-hex--violet"/></svg>Independent timestamps</li>
-        <li><svg viewBox="0 0 16 16" aria-hidden="true"><polygon points="8,1 14,4.5 14,11.5 8,15 2,11.5 2,4.5" class="hp-hex"/></svg>Encrypted at rest · <a href="/security#signing-key">Technical details</a></li>
-      </ul>
+      <div class="hp-wrap hp-strip__inner">
+        <ul class="hp-strip__list" aria-label="How every report is protected">
+          <li><span class="hp-check-dot" aria-hidden="true"></span>Signed on every run</li>
+          <li><span class="hp-check-dot" aria-hidden="true"></span>Linked report history</li>
+          <li><span class="hp-check-dot" aria-hidden="true"></span>Independent timestamps</li>
+          <li><span class="hp-check-dot" aria-hidden="true"></span>Encrypted at rest</li>
+        </ul>
+        <a class="hp-strip__link" href="/security#signing-key">How the proof works →</a>
+      </div>
     </div>
 
-    <section id="branches" class="hp-wrap hp-section">
-      <header class="hp-head">
-        <p class="hp-label hp-green">ONE ROOT SYSTEM · THREE BRANCHES</p>
-        <h2 class="hp-h2">Every branch answers a different question.</h2>
-        <p class="hp-sub">Pick the tool for the question you’re being asked. They all grow from the same proof engine.</p>
-      </header>
-      <div class="hp-tree">
-        <picture>
-          <source srcset="/images/rootsystems-tree-hero.webp" type="image/webp">
-          <img src="/images/rootsystems-tree-hero.jpg" alt="A glowing tree whose canopy is made of saffron, green and violet hexagons and whose roots are circuit lines: the RootSystems emblem" width="1280" height="668" loading="lazy" decoding="async">
-        </picture>
-      </div>
-      <div class="hp-branches">
-        <% branches.forEach(function (b) { %>
-        <article id="<%= b.id %>" class="hp-branch hp-branch--<%= b.tone %>">
-          <div class="hp-branch__head">
-            <span class="hp-label hp-tone"><%= b.num.toUpperCase() %></span>
-            <h3 class="hp-h3"><%= b.title %></h3>
-            <p><%= b.lead %></p>
+    <!-- Three Branches Explorer (no oversized tree graphic, progressive-enhancement tabs) -->
+    <section id="branches" class="hp-section">
+      <div class="hp-wrap hp-section__inner">
+        <div class="hp-section__top">
+          <div class="hp-head">
+            <p class="hp-eyebrow">ONE PROOF ENGINE · THREE BRANCHES</p>
+            <h2 class="hp-h2">Tools built on the same verifiable core.</h2>
+            <p class="hp-sub">A seal proves a record has not changed since signing—it does not by itself prove an underlying control worked.</p>
           </div>
-          <div class="hp-branch__rows">
-            <% b.rows.forEach(function (r) { %>
-              <% if (r.href) { %>
-              <a class="hp-row" href="<%= r.href %>"><span class="hp-row__name"><%= r.name %></span><span class="hp-row__q"><%= r.q %></span></a>
-              <% } else { %>
-              <div class="hp-row"><span class="hp-row__name"><%= r.name %></span><span class="hp-row__q"><%= r.q %></span></div>
-              <% } %>
-            <% }) %>
+
+          <div class="hp-tabs" role="tablist" aria-label="Filter branches">
+            <button type="button" role="tab" aria-selected="true" class="hp-tab is-active" data-branch-tab="all">All</button>
+            <button type="button" role="tab" aria-selected="false" class="hp-tab" data-branch-tab="compliance">Compliance Proof</button>
+            <button type="button" role="tab" aria-selected="false" class="hp-tab" data-branch-tab="pqc">Post-Quantum Signed</button>
+            <button type="button" role="tab" aria-selected="false" class="hp-tab" data-branch-tab="agents">AI Agent Trust</button>
           </div>
-          <a class="hp-branch__go hp-tone" href="<%= b.tools %>">See the tools →</a>
-        </article>
-        <% }) %>
+        </div>
+
+        <div class="hp-branches">
+          <% branches.forEach(function (b) { %>
+          <article id="<%= b.id %>" class="hp-branch hp-branch--<%= b.tone %>" data-branch-panel="<%= b.id %>">
+            <div class="hp-branch__head">
+              <span class="hp-branch__num"><%= b.num.toUpperCase() %></span>
+              <h3 class="hp-h3"><%= b.title %></h3>
+              <p><%= b.lead %></p>
+            </div>
+            <div class="hp-branch__rows">
+              <% b.rows.forEach(function (r) { %>
+                <% if (r.href) { %>
+                <a class="hp-row" href="<%= r.href %>">
+                  <span class="hp-row__head">
+                    <span class="hp-row__name"><%= r.name %></span>
+                    <% if (r.badge) { %><span class="hp-badge hp-badge--sm hp-badge--<%= r.badgeTone %>"><%= r.badge %></span><% } %>
+                  </span>
+                  <span class="hp-row__q"><%= r.q %></span>
+                </a>
+                <% } else { %>
+                <div class="hp-row">
+                  <span class="hp-row__head">
+                    <span class="hp-row__name"><%= r.name %></span>
+                  </span>
+                  <span class="hp-row__q"><%= r.q %></span>
+                </div>
+                <% } %>
+              <% }) %>
+            </div>
+            <% if (b.note) { %><p class="hp-micro-note"><%= b.note %></p><% } %>
+            <a class="hp-branch__go" href="<%= b.tools %>"><%= b.id === "pqc" ? "Launch Prover →" : "See the tools →" %></a>
+          </article>
+          <% }) %>
+        </div>
       </div>
     </section>
 
-    <section id="verify" class="hp-band">
-      <div class="hp-wrap hp-section">
-        <header class="hp-head">
-          <p class="hp-label hp-green">HOW VERIFICATION WORKS</p>
+    <!-- Notarized Verification Strip (from Stitch Swiss Monograph) -->
+    <section id="verify" class="hp-verify-band">
+      <div class="hp-wrap hp-section__inner">
+        <div class="hp-head">
+          <p class="hp-eyebrow">HOW VERIFICATION WORKS</p>
           <h2 class="hp-h2">Don’t take our word for it. Check the signature.</h2>
-        </header>
+        </div>
+
         <ol class="hp-steps">
-          <li><span class="hp-step__n hp-saffron">1</span><h3>Every report is signed.</h3><p>Each report is sealed with a digital signature and linked to the one before it when you run a check.</p></li>
-          <li><span class="hp-step__n hp-green">2</span><h3>Anyone can verify it.</h3><p>Every product publishes its public verification key, so auditors and clients can check reports without trusting us.</p></li>
-          <li><span class="hp-step__n hp-violet">3</span><h3>Change one character, it fails.</h3><p>An edited report no longer matches its signature. It proves the report came from us and is unchanged.</p></li>
+          <li>
+            <span class="hp-step__tag">01 · SIGNED</span>
+            <h3>Every report is signed</h3>
+            <p>Each record is fingerprinted with SHA-256, signed with post-quantum ML-DSA-65, and anchored via RFC 3161 + Bitcoin OpenTimestamps.</p>
+          </li>
+          <li>
+            <span class="hp-step__tag">02 · PUBLIC KEY</span>
+            <h3>The key is public</h3>
+            <p>Signing keys are published at <code>/.well-known/rootsystems-signing-key.json</code> so anyone can verify receipts offline forever.</p>
+          </li>
+          <li>
+            <span class="hp-step__tag hp-step__tag--accent">03 · TAMPER-EVIDENT</span>
+            <h3>Change one character, it fails</h3>
+            <p>Modifying a single byte breaks the hash and signature check immediately—proving the exact version sealed at signing.</p>
+          </li>
         </ol>
 
         <div class="hp-proof">
@@ -183,58 +236,33 @@
           </div>
 
           <div class="hp-key">
-            <p class="hp-label">FOR AUDITORS &amp; SECURITY TEAMS</p>
-            <p class="hp-sub">Check any report in seconds without creating an account, or inspect our full cryptographic specs and published signing key.</p>
+            <p class="hp-mono-label">FOR AUDITORS &amp; SECURITY TEAMS</p>
+            <p class="hp-sub">Check any receipt without creating an account, or inspect our full cryptographic specifications and public signing key.</p>
             <div class="hp-actions">
-              <a class="hp-btn hp-btn--saffron-line" href="https://offboarding-proof.onrender.com/verify">Try the tamper check</a>
-              <a class="hp-btn hp-btn--line" href="/security#signing-key">Technical details &amp; public key</a>
+              <a class="hp-btn hp-btn--solid" href="<%= PROVER_URL %>">Try Prover →</a>
+              <a class="hp-btn hp-btn--line" href="/security#signing-key">How the proof works →</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Closing CTA -->
     <section class="hp-close">
       <div class="hp-wrap hp-close__inner">
-        <img src="/images/rs-logo.svg" alt="RootSystems logo" width="72" height="80" />
-        <h2 class="hp-h2 hp-h2--big">Proof, <em class="hp-saffron">not paperwork.</em></h2>
-        <p class="hp-sub">Built by one independent studio, to be verified rather than believed.</p>
+        <img class="hp-close__mark" src="/images/rs-logo.svg" alt="RootSystems tree emblem" width="48" height="52" />
+        <h2 class="hp-h2 hp-h2--big">Proof, not paperwork.</h2>
+        <p class="hp-sub">Tamper-evident receipts designed to be verified independently, even offline.</p>
         <div class="hp-actions hp-actions--center">
-          <a class="hp-btn hp-btn--solid" href="<%= OFFBOARDING_SIGNUP %>">Start free trial</a>
+          <a class="hp-btn hp-btn--solid" href="<%= PROVER_URL %>">Launch Prover →</a>
           <a class="hp-btn hp-btn--line" href="/pricing">See plans and pricing</a>
           <a class="hp-btn hp-btn--line" href="/contact">Talk to us</a>
         </div>
       </div>
     </section>
-
   </main>
 
-  <footer class="hp-footer">
-    <div class="hp-wrap hp-footer__inner">
-      <span class="hp-footbrand">
-        <a href="/" class="hp-brand hp-brand--foot" aria-label="RootSystems home"><img class="brand__mark" src="/images/rs-logo.svg" alt="" width="20" height="22" />
-        <span class="brand__word">RootSystems</span></a>
-        <span>© <%= new Date().getFullYear() %> · Memphis, TN</span>
-      </span>
-      <div class="hp-footer__links">
-        <a href="/security">Security</a>
-        <a href="/privacy">Privacy</a>
-        <a href="/terms">Terms</a>
-        <a href="/learn/verify-a-report">Verify</a>
-        <span class="hp-social"><%- socialLinksHtml %></span>
-      </div>
-    </div>
-    <nav class="hp-wrap hp-footer__more" aria-label="More pages">
-      <a href="/standards">Standards</a>
-      <a href="/toolkits">Toolkits</a>
-      <a href="/learn">Learn</a>
-      <a href="/status">Status</a>
-      <a href="/verify-agent">Verify an agent certificate</a>
-      <a href="/contact">Contact</a>
-      <a href="/refund">Refunds</a>
-      <a href="/dpa">DPA</a>
-      <a href="mailto:hello@rootsystems.app">hello@rootsystems.app</a>
-    </nav>
-  </footer>
+  <%- include("../partials/footer") %>
+  <script src="/js/site.js"></script>
 </body>
 </html>

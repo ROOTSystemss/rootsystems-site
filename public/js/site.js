@@ -243,6 +243,32 @@
     });
   }
 
+  // ---------- homepage branch explorer tabs ----------
+  // Progressive enhancement: without JS every branch card is visible.
+  // Clicking a tab filters to that branch (or shows all three).
+  function initBranchExplorer() {
+    var tabs = document.querySelectorAll("[data-branch-tab]");
+    var panels = document.querySelectorAll("[data-branch-panel]");
+    if (!tabs.length || !panels.length) return;
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        var target = tab.getAttribute("data-branch-tab");
+
+        tabs.forEach(function (t) {
+          var active = t === tab;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", active ? "true" : "false");
+        });
+
+        panels.forEach(function (panel) {
+          var show = target === "all" || panel.getAttribute("data-branch-panel") === target;
+          panel.classList.toggle("is-filtered-out", !show);
+        });
+      });
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initHeroVideo();
     initReveal();
@@ -251,5 +277,6 @@
     initThemeToggle();
     initStagger();
     initPricingFlow();
+    initBranchExplorer();
   });
 })();
