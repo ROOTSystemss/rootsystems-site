@@ -40,6 +40,14 @@
   --rs-violet: #430096;
   --rs-violet-deep: #430096;
 
+  /* Branch accent tokens (shared across rootsystems.app, Offboarding Proof, Prover) */
+  --rs-canvas: #FFF8EE;
+  --branch-1-accent: #E56B1F;
+  --branch-1-secondary: #FF9933;
+  --branch-2-accent: #1E9E45;
+  --branch-3-accent: #6A4FB6;
+  --branch-accent: var(--branch-2-accent);
+
   /* Clean Swiss sans-serif typography everywhere (zero serif headings) */
   --rs-sans: "Inter", "PT Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --rs-serif: var(--rs-sans);
