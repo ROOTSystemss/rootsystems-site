@@ -20,8 +20,8 @@ const tools = [
     blurb: "Verifiable proof that departing employees lost access, checked and time-stamped as soon as you run it.",
     href: "https://offboarding-proof.onrender.com/signup",
     tiers: [
-      { name: "Free trial", price: "0", period: "mo", note: "Up to 5 employees monitored" },
-      { name: "Basic", price: "99", period: "mo", note: "Up to 50 employees monitored", buy: "https://offboarding-proof.onrender.com/buy/starter" },
+      { name: "Free", price: "0", period: "mo", note: "Up to 5 employees monitored" },
+      { name: "Team", price: "99", period: "mo", note: "Up to 50 employees monitored", buy: "https://offboarding-proof.onrender.com/buy/starter" },
       { name: "Business", price: "249", period: "mo", note: "Up to 250 employees monitored", buy: "https://offboarding-proof.onrender.com/buy/pro" },
       { name: "MSP", price: "49", period: "client/mo", note: "Per client company. Dedicated multi-client workspace.", contact: "/contact?topic=MSP", ctaLabel: "Request MSP access" }
     ]

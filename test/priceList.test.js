@@ -42,7 +42,7 @@ for (const [name, repo] of [["Offboarding Proof", "offboarding-proof"], ["HIPAA"
   if (!fs.existsSync(file)) { console.log(`SKIP  ${name}: ${repo} not checked out next to the site`); continue; }
   check(`${name}: features match ${repo}'s plan gating`, () => {
     const pf = require(file);
-    const fromApp = Object.fromEntries(pf.TIERS.map((t) => [t.name, Object.values(pf.FEATURES).filter((x) => x.tier === t.id).map((x) => x.label)]));
+    const fromApp = Object.fromEntries(pf.TIERS.map((t) => [t.name, Object.values(pf.FEATURES).filter((x) => x.tier === t.id && !x.flagged).map((x) => x.label)]));
     const gatedFromList = Object.fromEntries(pf.TIERS.map((t) => [t.name, priceList.products[name].features[t.name]]));
     assert.deepStrictEqual(gatedFromList, fromApp);
   });

@@ -5,11 +5,11 @@
       "card": "From $99/mo",
       "plans": [
         {
-          "name": "Free trial",
+          "name": "Free",
           "price": "$0/mo"
         },
         {
-          "name": "Basic",
+          "name": "Team",
           "price": "$99/mo"
         },
         {
@@ -22,7 +22,7 @@
         }
       ],
       "features": {
-        "Free trial": [
+        "Free": [
           "Industry checklists",
           "Signed offboarding records",
           "Verify and tamper test",
@@ -30,7 +30,7 @@
           "Attestation",
           "Universal Connector: any system (export upload, REST API or SCIM)"
         ],
-        "Basic": [
+        "Team": [
           "Direct connector add-ons (Slack, GitHub, Microsoft 365, Okta), once live-tested",
           "Webhook alerts",
           "HR triggers",

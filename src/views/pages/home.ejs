@@ -12,6 +12,7 @@
   const OFFBOARDING_URL = "https://offboarding-proof.onrender.com";
   const HIPAA_URL = "https://hipaa-g37n.onrender.com";
   const TPRA_URL = "https://tpra.onrender.com";
+  const STANDARDS_URL = "https://ai-compliance-readiness.onrender.com";
 
   const branches = [
     {
@@ -25,7 +26,7 @@
         { name: "Offboarding Proof", badge: "READY", badgeTone: "ready", q: "Leaver checklists, CSV/XLSX/SCIM evidence ingestion, and ML-DSA-65 + RFC 3161 signed offboarding bundles.", href: OFFBOARDING_URL },
         { name: "Vendor Risk (TPRA)", badge: "BETA PREVIEW", badgeTone: "muted", q: "Track vendor reviews and sign each assessment bundle.", href: TPRA_URL },
         { name: "HIPAA", badge: "BETA PREVIEW", badgeTone: "muted", q: "Signed Security Rule readiness report.", href: HIPAA_URL },
-        { name: "Standards Readiness", badge: "BETA", badgeTone: "muted", q: "Check readiness across 12 standards.", href: href("Standards Readiness") }
+        { name: "Standards Readiness", badge: "BETA PREVIEW", badgeTone: "muted", q: "Check readiness across 12 standards.", href: STANDARDS_URL }
       ],
       note: "Server sleeps when idle; first load may take ~30-60s."
     },
@@ -80,7 +81,7 @@
         <aside class="hp-launchpad" aria-label="Live RootSystems tools and availability">
           <div class="hp-launchpad__head">
             <span class="hp-mono-label">LIVE TOOLS &amp; AVAILABILITY</span>
-            <span class="hp-mono-sub">4 hosted services</span>
+            <span class="hp-mono-sub">5 hosted services</span>
           </div>
 
           <!-- Primary READY card: Prover -->
@@ -121,6 +122,10 @@
               </a>
               <a class="hp-preview-link" href="<%= TPRA_URL %>">
                 <span>Vendor Risk (TPRA)</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a class="hp-preview-link" href="<%= STANDARDS_URL %>">
+                <span>Standards Readiness</span>
                 <span aria-hidden="true">→</span>
               </a>
             </div>
